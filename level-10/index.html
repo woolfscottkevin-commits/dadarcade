@@ -7,11 +7,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level 10 | Dad Arcade</title>
-<meta name="description" content="Survive 9 innings of Party Crashers, hatch legendary pets, pick sports power-ups and beat King Drizzle in extra innings to unlock Level 10. A free arcade game on Dad Arcade.">
+<meta name="description" content="It's your birthday, but the Party Crashers showed up! Use your super skills to fight them off, hatch legendary pets and beat King Drizzle in extra innings to unlock Level 10. A free arcade game on Dad Arcade.">
 <meta name="keywords" content="level 10, birthday game, survival arena game, pet hatching game, free kids game, browser game">
 <link rel="canonical" href="https://dadarcade.com/level-10">
 <meta property="og:title" content="Level 10 | Dad Arcade">
-<meta property="og:description" content="Survive 9 innings, hatch legendary pets and beat the boss in extra innings.">
+<meta property="og:description" content="It's your birthday, but the Party Crashers showed up! Fight them off and save the party.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dadarcade.com/level-10">
 <meta property="og:site_name" content="Dad Arcade">
@@ -30,7 +30,7 @@
   "@type": "VideoGame",
   "name": "Level 10",
   "url": "https://dadarcade.com/level-10",
-  "description": "An original survival arena game on a ballfield at night. Survive 9 innings of Party Crashers, pick sports power-ups, hatch pets with rarities and mutations, and beat King Drizzle in extra innings to unlock Level 10.",
+  "description": "It's your birthday, but the Party Crashers showed up. An original survival arena game on a ballfield at night: fight them off for 9 innings with sports power-ups, hatch pets with rarities and mutations, and beat King Drizzle in extra innings to unlock Level 10.",
   "genre": ["Arcade", "Action", "Survival"],
   "gamePlatform": "Web Browser",
   "applicationCategory": "Game",
@@ -149,7 +149,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-height:620px){
   #title .greet{font-size:clamp(26px,4.4vw,48px)}
   #title .logo{margin-top:6px;font-size:clamp(22px,3vw,34px)}
-  #title .pitch,#title .how{display:none}
+  #title .how{display:none}
+  #title .pitch{margin-top:6px;font-size:16px}
   #playbtn{margin-top:12px;padding:10px 46px!important}
   .suits{margin-top:10px}
   #title .from{margin-top:10px}
@@ -282,9 +283,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <!-- title -->
 <div id="title" class="overlay">
   <a id="back" href="/">&larr; Dad Arcade</a>
-  <h1 class="greet" id="greet">Level 10</h1>
-  <div class="logo hidden" id="logo">LEVEL <span>10</span></div>
-  <p class="pitch">Survive 9 innings of Party Crashers, hatch legendary pets, then beat the boss in extra innings.</p>
+  <h1 class="greet" id="greet">Happy 10th Birthday!</h1>
+  <div class="logo" id="logo">LEVEL <span>10</span></div>
+  <p class="pitch">It's your birthday, but the Party Crashers showed up to ruin it! Use your super skills to fight them off and save the party.</p>
   <button class="btn" id="playbtn">PLAY</button>
   <p class="how">Move with WASD or the arrow keys, or drag anywhere on the screen. You attack on your own.</p>
   <div class="suits" id="suits">Suit color:</div>
@@ -348,9 +349,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <!-- victory -->
 <div id="victory" class="overlay hidden" style="background:radial-gradient(ellipse at center,rgba(22,15,64,.86),rgba(7,5,26,.8))">
-  <div class="greet2" id="vgreet">You saved the party!</div>
+  <div class="greet2" id="vgreet">Happy 10th Birthday!</div>
   <div class="unlock"><span class="emo">🏆</span> LEVEL 10 UNLOCKED</div>
-  <p class="note">You beat King Drizzle in extra innings and saved the party. The Birthday Beast is yours.</p>
+  <p class="note">You fought off the Party Crashers and saved your birthday party. The Birthday Beast is yours!</p>
   <div class="stats" id="vstats"></div>
   <form class="submit" id="vform" autocomplete="off"><span>Your initials:</span><input maxlength="3" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="Your initials"><button class="btn alt" type="submit" style="font-size:20px;padding:10px 18px">Save score</button></form>
   <div class="status" id="vstatus"></div>
@@ -834,7 +835,7 @@ function spawnMiniBoss() {
   const e = spawnEnemy('bonk', p.x, p.y, { force: true, noScale: true });
   e.hp = e.maxHp = 1400 * hpScale(game.wave) / hpScale(5);
   e.isMini = true; e.stompT = 3;
-  banner('MEGA BONK!', 'Beat him for a Golden Egg', '#4ade80');
+  banner('MEGA BONK!', 'The biggest Party Crasher! Beat him for a Golden Egg', '#4ade80');
   Sound.roar(); game.shake = Math.max(game.shake, 10);
 }
 
@@ -844,7 +845,8 @@ function startWave(w) {
   const def = waveDef(w);
   game.waveDur = def.dur || 0;
   if (def.boss) { startBossIntro(); return; }
-  banner('INNING ' + w, w < 9 ? 'of 9' : w === 9 ? 'Last inning before the boss!' : 'Bonus innings never end!', '#22e4ff');
+  if (w === 1) banner('PARTY CRASHERS!', 'Use your super skills to fight them off!', '#ff4fd8', 3.2);
+  else banner('INNING ' + w, w < 9 ? 'of 9' : w === 9 ? 'Last inning before the boss!' : 'Bonus innings never end!', '#22e4ff');
   track('level10_wave', { wave: w });
 }
 function endWave() {
@@ -2334,7 +2336,7 @@ function showGameOver() {
   Music.stop();
   const best = store.get('best', 0), score = Math.floor(game.score), isBest = score > best;
   if (isBest) store.set('best', score);
-  $('oversub').textContent = game.diedInBoss ? 'King Drizzle rained you out. So close!' : game.endless ? 'You made it to inning ' + game.wave + '!' : 'The Party Crashers got you in inning ' + game.wave + '.';
+  $('oversub').textContent = game.diedInBoss ? 'King Drizzle rained out your party. So close!' : game.endless ? 'You made it to inning ' + game.wave + '!' : 'The Party Crashers took over your party in inning ' + game.wave + '. Get back out there!';
   $('retrywrap').classList.toggle('hidden', !(game.diedInBoss && game.snapshot && !game.endless));
   $('overstats').innerHTML = statHTML([[fmt(score), 'Score'], ['LV ' + player.level, 'Your level'], [fmt(game.kills), 'Party Crashers popped'], [game.bestPet ? '<span class="emo">' + game.bestPet.e + '</span>' : '-', game.bestPet ? esc(game.bestPet.name) : 'No pets yet']]);
   $('overbest').textContent = isBest ? 'NEW PERSONAL BEST!' : 'Your best: ' + fmt(Math.max(best, score));
@@ -2415,11 +2417,10 @@ function openDex() {
 /* ============================== game flow ================================ */
 function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 function setupTitle() {
-  // With a personal link (?for=NAME) the birthday greeting is the biggest line; otherwise the game name is.
-  const greet = CONFIG.name ? 'Happy ' + ordinal(CONFIG.age) + ' Birthday, ' + CONFIG.name + '!' : '';
-  $('greet').textContent = greet || 'Level 10';
-  $('logo').classList.toggle('hidden', !greet);
-  $('vgreet').textContent = greet || 'You saved the party!';
+  // The birthday greeting is always the biggest line; a personal link (?for=NAME) adds the name.
+  const greet = 'Happy ' + ordinal(CONFIG.age) + ' Birthday' + (CONFIG.name ? ', ' + CONFIG.name : '') + '!';
+  $('greet').textContent = greet;
+  $('vgreet').textContent = greet;
   $('from').innerHTML = CONFIG.from ? '<span class="emo">🎁</span> A birthday present from ' + esc(CONFIG.from) : '';
   const best = store.get('best', 0);
   $('best').textContent = best ? 'Your best score: ' + fmt(best) : '';
