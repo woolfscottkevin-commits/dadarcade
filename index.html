@@ -93,6 +93,9 @@ body{background:#111;color:#fff;font-family:'Courier New',monospace;min-height:1
 .card-mm:hover{border-color:#5ad1ff;box-shadow:0 0 30px rgba(90,209,255,0.3),0 8px 32px rgba(0,0,0,0.4)}
 
 
+.card-riptide h2{color:#6deeff}
+.card-riptide .card-icon{object-fit:cover;object-position:82% 50%;border-radius:14px;border:2px solid #4cdfff}
+.card-riptide:hover{border-color:#4cdfff;box-shadow:0 0 30px #4cdfff33,0 8px 32px #0006}
 .card-l10 h2{color:#ffd23f}
 .card-l10:hover{border-color:#ff4fd8;box-shadow:0 0 30px rgba(255,79,216,.25),0 8px 32px rgba(0,0,0,.4)}
 .card-pinball h2{color:#e8bd7b}
@@ -166,6 +169,11 @@ body{background:#111;color:#fff;font-family:'Courier New',monospace;min-height:1
 <section class="games-section" id="new-this-week-section">
   <h2 class="section-title">New This Week</h2>
   <div class="row-scroll new-row">
+    <a href="/riptide" class="card card-riptide" data-added="2026-12-15">
+      <img class="card-icon" src="/riptide/cover.webp" alt="" width="80" height="80">
+      <h2>Riptide Rally</h2>
+      <p>Fly off ramps and land barrel rolls on three island tracks. Race a friend’s ghost on the same device or send them a challenge link.</p>
+    </a>
     <a href="/level-10" class="card card-l10" data-added="2026-12-15">
       <svg class="card-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- a baseball in a party hat, wearing number 10 -->
@@ -553,6 +561,11 @@ body{background:#111;color:#fff;font-family:'Courier New',monospace;min-height:1
 <section class="games-section all-games">
   <h2 class="section-title">All Games</h2>
   <div class="grid">
+    <a href="/riptide" class="card card-riptide" data-added="2026-12-15">
+      <img class="card-icon" src="/riptide/cover.webp" alt="" width="80" height="80">
+      <h2>Riptide Rally</h2>
+      <p>Fly off ramps and land barrel rolls on three island tracks. Race a friend’s ghost on the same device or send them a challenge link.</p>
+    </a>
     <a href="/level-10" class="card card-l10" data-added="2026-12-15">
       <svg class="card-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- a baseball in a party hat, wearing number 10 -->
@@ -1001,6 +1014,7 @@ body{background:#111;color:#fff;font-family:'Courier New',monospace;min-height:1
     <form onsubmit="submitFeedback(event,'bug')">
       <label for="bug-name">Which game?</label>
       <select id="bug-name" style="width:100%;background:#111;border:2px solid #333;border-radius:8px;padding:0.75rem;color:#fff;font-family:'Courier New',monospace;font-size:1rem;margin-bottom:1rem;appearance:none;-webkit-appearance:none;cursor:pointer">
+        <option value="Riptide Rally">Riptide Rally</option>
         <option value="Level 10">Level 10</option>
         <option value="Midnight Observatory Pinball">Midnight Observatory Pinball</option>
         <option value="Alien Descent">Alien Descent</option>
