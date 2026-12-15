@@ -6,14 +6,14 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-90KFJNYR94');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Level 10: Bryce's Birthday Blitz | Dad Arcade</title>
-<meta name="description" content="Survive 10 waves of Party Crashers, hatch legendary pets, pick wild power-ups and beat the boss to unlock Level 10. A free birthday arcade game made for Bryce.">
+<title>Level 10 | Dad Arcade</title>
+<meta name="description" content="Survive 9 innings of Party Crashers, hatch legendary pets, pick sports power-ups and beat King Drizzle in extra innings to unlock Level 10. A free arcade game on Dad Arcade.">
 <meta name="keywords" content="level 10, birthday game, survival arena game, pet hatching game, free kids game, browser game">
-<link rel="canonical" href="https://dadarcade.com/bryce">
-<meta property="og:title" content="Level 10: Bryce's Birthday Blitz | Dad Arcade">
-<meta property="og:description" content="Survive 10 waves, hatch legendary pets and beat the boss. Made for Bryce's 10th birthday.">
+<link rel="canonical" href="https://dadarcade.com/level-10">
+<meta property="og:title" content="Level 10 | Dad Arcade">
+<meta property="og:description" content="Survive 9 innings, hatch legendary pets and beat the boss in extra innings.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dadarcade.com/bryce">
+<meta property="og:url" content="https://dadarcade.com/level-10">
 <meta property="og:site_name" content="Dad Arcade">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b0820">
@@ -28,9 +28,9 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "Level 10: Bryce's Birthday Blitz",
-  "url": "https://dadarcade.com/bryce",
-  "description": "An original survival arena game made for Bryce's 10th birthday. Survive 10 waves of Party Crashers, pick power-ups, hatch pets with rarities and mutations, and beat King Drizzle to unlock Level 10.",
+  "name": "Level 10",
+  "url": "https://dadarcade.com/level-10",
+  "description": "An original survival arena game on a ballfield at night. Survive 9 innings of Party Crashers, pick sports power-ups, hatch pets with rarities and mutations, and beat King Drizzle in extra innings to unlock Level 10.",
   "genre": ["Arcade", "Action", "Survival"],
   "gamePlatform": "Web Browser",
   "applicationCategory": "Game",
@@ -47,7 +47,7 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Dad Arcade", "item": "https://dadarcade.com" },
-    { "@type": "ListItem", "position": 2, "name": "Level 10", "item": "https://dadarcade.com/bryce" }
+    { "@type": "ListItem", "position": 2, "name": "Level 10", "item": "https://dadarcade.com/level-10" }
   ]
 }
 </script>
@@ -282,8 +282,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <!-- title -->
 <div id="title" class="overlay">
   <a id="back" href="/">&larr; Dad Arcade</a>
-  <h1 class="greet" id="greet">Happy 10th Birthday, Bryce!</h1>
-  <div class="logo">LEVEL <span>10</span></div>
+  <h1 class="greet" id="greet">Level 10</h1>
+  <div class="logo hidden" id="logo">LEVEL <span>10</span></div>
   <p class="pitch">Survive 9 innings of Party Crashers, hatch legendary pets, then beat the boss in extra innings.</p>
   <button class="btn" id="playbtn">PLAY</button>
   <p class="how">Move with WASD or the arrow keys, or drag anywhere on the screen. You attack on your own.</p>
@@ -348,7 +348,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <!-- victory -->
 <div id="victory" class="overlay hidden" style="background:radial-gradient(ellipse at center,rgba(22,15,64,.86),rgba(7,5,26,.8))">
-  <div class="greet2" id="vgreet">Happy 10th Birthday, Bryce!</div>
+  <div class="greet2" id="vgreet">You saved the party!</div>
   <div class="unlock"><span class="emo">🏆</span> LEVEL 10 UNLOCKED</div>
   <p class="note">You beat King Drizzle in extra innings and saved the party. The Birthday Beast is yours.</p>
   <div class="stats" id="vstats"></div>
@@ -383,17 +383,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script>
 'use strict';
 /* ==========================================================================
-   LEVEL 10: Bryce's Birthday Blitz  (Dad Arcade)
+   LEVEL 10  (Dad Arcade)
    An original survival arena game. Every character, name and sound is made here.
-   CONFIG holds the birthday details shown in the game.
+   No personal names live on the site. A personal link can carry them:
+   /level-10?for=NAME&from=NAME shows a birthday greeting only to whoever opens that link.
    ========================================================================== */
-const CONFIG = {
-  name: 'Bryce',        // the birthday kid: title screen, name tag, finale
-  age: 10,              // the birthday number
-  from: 'Claire',       // "A birthday present from ..." on the title screen ('' hides it)
-  gameId: 'level10',    // leaderboard id in /api/scores (must be in VALID_GAMES)
-};
 const URLP = new URLSearchParams(location.search);
+const BLOCKED_WORDS = /fuck|shit|bitch|cunt|nigg|whore|porn|slut|pussy|\b(ass|asshole|hell|damn|crap|sex|dick|cock|fag|tit|tits|poop|butt|penis|vagina)\b/i;
+function cleanName(v) {
+  v = String(v || '').replace(/[^A-Za-z' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
+  if (v.length < 2 || BLOCKED_WORDS.test(v)) return '';
+  return v.charAt(0).toUpperCase() + v.slice(1);
+}
+const CONFIG = {
+  name: cleanName(URLP.get('for')),    // birthday name from a personal link ('' shows the plain title screen)
+  from: cleanName(URLP.get('from')),   // "A birthday present from ..." from a personal link ('' hides it)
+  age: 10,                             // the birthday number
+  gameId: 'level10',                   // leaderboard id in /api/scores (must be in VALID_GAMES)
+};
 const DEBUG = URLP.get('debug') === '1';
 let SIM = false;      // headless balance simulation (no sound, no DOM)
 let GOD = DEBUG && URLP.get('god') === '1';
@@ -2040,10 +2047,11 @@ function drawPlayer(g) {
   g.fillStyle = cap; g.beginPath(); g.arc(x, y - r * 0.3, r * 0.92, Math.PI * 1.04, Math.PI * 1.96); g.closePath(); g.fill();
   g.lineWidth = 2; g.strokeStyle = '#0b1020'; g.stroke();
   g.beginPath(); g.ellipse(x + fx * r * 0.32, y - r * 0.36, r * 0.62, r * 0.15, 0, 0, TAU); g.fillStyle = shade(suit, 0.38); g.fill(); g.stroke();
-  g.fillStyle = '#ffffff'; g.font = '11px ' + FONT; g.fillText(CONFIG.name.charAt(0).toUpperCase(), x, y - r * 0.72);
+  if (CONFIG.name) { g.fillStyle = '#ffffff'; g.font = '11px ' + FONT; g.fillText(CONFIG.name.charAt(0).toUpperCase(), x, y - r * 0.72); }
   g.globalAlpha = 1;
   g.font = '15px ' + FONT; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,0.75)';
-  g.strokeText(CONFIG.name.toUpperCase(), x, y - r * 2.1); g.fillStyle = '#ffffff'; g.fillText(CONFIG.name.toUpperCase(), x, y - r * 2.1);
+  const tag = CONFIG.name ? CONFIG.name.toUpperCase() : 'YOU';
+  g.strokeText(tag, x, y - r * 2.1); g.fillStyle = '#ffffff'; g.fillText(tag, x, y - r * 2.1);
   if (player.hp < player.maxHp) {
     const bw = 38, by = y + r + 9;
     g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(x - bw / 2, by, bw, 5);
@@ -2379,7 +2387,7 @@ async function submitScore(form, statusEl) {
   const input = form.querySelector('input'), btn = form.querySelector('button');
   const initials = (input.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
   input.value = initials;
-  if (initials.length !== 3) { statusEl.textContent = 'Type 3 letters, like BRY.'; return; }
+  if (initials.length !== 3) { statusEl.textContent = 'Type 3 letters, like ACE.'; return; }
   if (BAD.has(initials)) { statusEl.textContent = 'Please pick different letters.'; return; }
   const score = Math.min(999999, Math.floor(game.score));
   if (score <= 0) { statusEl.textContent = 'Score some points first!'; return; }
@@ -2407,8 +2415,11 @@ function openDex() {
 /* ============================== game flow ================================ */
 function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 function setupTitle() {
-  const greet = 'Happy ' + ordinal(CONFIG.age) + ' Birthday, ' + CONFIG.name + '!';
-  $('greet').textContent = greet; $('vgreet').textContent = greet;
+  // With a personal link (?for=NAME) the birthday greeting is the biggest line; otherwise the game name is.
+  const greet = CONFIG.name ? 'Happy ' + ordinal(CONFIG.age) + ' Birthday, ' + CONFIG.name + '!' : '';
+  $('greet').textContent = greet || 'Level 10';
+  $('logo').classList.toggle('hidden', !greet);
+  $('vgreet').textContent = greet || 'You saved the party!';
   $('from').innerHTML = CONFIG.from ? '<span class="emo">🎁</span> A birthday present from ' + esc(CONFIG.from) : '';
   const best = store.get('best', 0);
   $('best').textContent = best ? 'Your best score: ' + fmt(best) : '';
